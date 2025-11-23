@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecologia Ambiental - Nossa Responsabilidade Planetária</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #28a745;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(40, 167, 69, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cursor-hover {
+            width: 50px;
+            height: 50px;
+            background: rgba(40, 167, 69, 0.1);
+        }
+        
+        @keyframes cursorClick {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.5); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e7e34 0%, #28a745 50%, #20c997 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.3;
+            animation: headerBg 20s linear infinite;
+        }
+        
+        @keyframes headerBg {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(100px); }
+        }
+        
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        header h1:hover {
+            transform: scale(1.05);
+            text-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        header p {
+            font-size: 1.4em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+            transition: all 0.5s ease;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+        
+        nav {
+            background: #343a40;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0;
+            position: relative;
+        }
+        
+        nav a {
+            display: block;
+            padding: 18px 25px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: #28a745;
+            transition: left 0.3s ease;
+        }
+        
+        nav a:hover::before {
+            left: 0;
+        }
+        
+        nav a:hover {
+            background: rgba(40, 167, 69, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        section {
+            padding: 60px 40px;
+            border-bottom: 2px solid #e9ecef;
+            position: relative;
+        }
+        
+        section:last-of-type {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #1e7e34;
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            border-left: 8px solid #28a745;
+            padding-left: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        h2:hover {
+            transform: translateX(10px);
+            border-left-width: 15px;
+        }
+        
+        h3 {
+            color: #495057;
+            margin: 35px 0 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #20c997;
+            padding-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        h3:hover {
+            color: #28a745;
+            border-bottom-color: #28a745;
+        }
+        
+        h4 {
+            color: #343a40;
+            margin: 25px 0 15px;
+            font-size: 1.5em;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.15em;
+            text-align: justify;
+            color: #495057;
+            transition: all 0.3s ease;
+        }
+        
+        p:hover {
+            color: #2c3e50;
+            padding-left: 10px;
+        }
+        
+        .intro-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .intro-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .intro-section p {
+            font-size: 1.25em;
+            line-height: 2;
+        }
+        
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .highlight-box:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .info-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            margin: 25px 0;
+            border-top: 5px solid #28a745;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(40, 167, 69, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .info-card:hover::before {
+            left: 100%;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+        
+        .desafios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .desafio-card {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .desafio-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .desafio-card:hover::after {
+            opacity: 1;
+        }
+        
+        .desafio-card:hover {
+            transform: translateY(-15px) rotate(-2deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .desafio-card h4 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        .desafio-card p {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.1em;
+            text-align: left;
+        }
+        
+        .desafio-card p:hover {
+            color: white;
+            padding-left: 15px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+        
+        .stat-box:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .stat-box:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        
+        .stat-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .acoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .acao-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 6px solid #28a745;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .acao-card::before {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3em;
+            color: #28a745;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .acao-card:hover::before {
+            opacity: 0.3;
+            transform: rotate(360deg);
+        }
+        
+        .acao-card:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+            transform: scale(1.05) translateX(10px);
+            border-left-width: 10px;
+        }
+        
+        .acao-card h4 {
+            color: #28a745;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .acao-card:hover h4 {
+            transform: translateX(10px);
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-section:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .cta-section h3 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            border: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:hover {
+            background: #1e7e34;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+        
+        .quote-box {
+            background: linear-gradient(135deg, #6610f2 0%, #6f42c1 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin: 50px 0;
+            font-size: 1.5em;
+            text-align: center;
+            font-style: italic;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .quote-box::before,
+        .quote-box::after {
+            content: '"';
+            font-size: 5em;
+            position: absolute;
+            opacity: 0.2;
+            transition: all 0.3s ease;
+        }
+        
+        .quote-box::before {
+            top: 20px;
+            left: 30px;
+        }
+        
+        .quote-box::after {
+            bottom: 20px;
+            right: 30px;
+        }
+        
+        .quote-box:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+        }
+        
+        .quote-box:hover::before {
+            transform: rotate(-10deg) scale(1.2);
+        }
+        
+        .quote-box:hover::after {
+            transform: rotate(10deg) scale(1.2);
+        }
+        
+        .referencias-section {
+            background: #e9ecef;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        
+        .referencias-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .referencias-section li {
+            padding: 20px;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 5px solid #28a745;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .referencias-section li:hover {
+            transform: translateX(15px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            border-left-width: 10px;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #212529 0%, #343a40 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        footer p {
+            margin: 15px 0;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .creators {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255,255,255,0.2);
+            font-size: 1.1em;
+        }
+        
+        .creators strong {
+            color: #28a745;
+            font-size: 1.2em;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(40, 167, 69, 0.5);
+            transform: scale(0);
+            animation: ripple-effect 0.6s ease-out;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+            
+            section {
+                padding: 40px 20px;
+            }
+            
+            h2 {
+                font-size: 2em;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🌍 ECOLOGIA AMBIENTAL</h1>
+            <p>Cuidar do Planeta: Nossa Responsabilidade Ética, Social e Política</p>
+        </header>
+        
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1400&h=500&fit=crop" alt="Planeta Terra" class="hero-image">
+        
+        <nav>
+            <ul>
+                <li><a href="#introducao">Introdução</a></li>
+                <li><a href="#desafios">Desafios</a></li>
+                <li><a href="#acoes">Ações</a></li>
+                <li><a href="#reflexao">Reflexão</a></li>
+                <li><a href="#referencias">Referências</a></li>
+            </ul>
+        </nav>
+        
+        <section id="introducao">
+            <h2>O Que É Ecologia Ambiental?</h2>
+            
+            <div class="intro-section">
+                <p><strong>Ecologia Ambiental</strong> é a ciência que estuda as complexas relações entre os organismos vivos e seu meio ambiente, incluindo aspectos físicos, químicos, biológicos e sociais.</p>
+                
+                <p>A preservação ambiental transcende o mero conservacionismo. Ela exige uma transformação radical em como nos relacionamos com a natureza, superando a lógica antropocêntrica que coloca o ser humano como dominador e a natureza como recurso a ser explorado.</p>
+            </div>
+            
+            <h3>A Importância da Preservação Ambiental</h3>
+            
+            <div class="info-card">
+                <h4>🌳 Biodiversidade como Patrimônio Universal</h4>
+                <p>A biodiversidade representa bilhões de anos de evolução. O Brasil abriga entre 15% e 20% de toda a biodiversidade mundial. Esta riqueza biológica representa não apenas valor intrínseco, mas também potencial farmacológico, biotecnológico e genético ainda inexplorado.</p>
+            </div>
+            
+            <div class="info-card">
+                <h4>💧 Serviços Ecossistêmicos Essenciais</h4>
+                <p>Os ecossistemas fornecem serviços vitais: polinização que garante 75% das culturas alimentares globais, regulação do ciclo hidrológico, produção de oxigênio pelos oceanos, e armazenamento de carbono nos solos.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">8,1M</div>
+                    <div class="stat-label">Espécies estimadas na Terra</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1M</div>
+                    <div class="stat-label">Espécies ameaçadas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">20%</div>
+                    <div class="stat-label">Da Amazônia desmatada</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">Dos ecossistemas degradados</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="desafios">
+            <h2>Desafios Ambientais Contemporâneos</h2>
+            
+            <p style="font-size: 1.2em; margin-bottom: 40px;">Vivemos a <strong>Sexta Extinção em Massa</strong>, a primeira causada não por fenômenos naturais, mas pela ação humana.</p>
+            
+            <div class="desafios-grid">
+                <div class="desafio-card">
+                    <h4>🌳 Desmatamento</h4>
+                    <p>Perdemos 10 milhões de hectares de florestas anualmente. Na Amazônia, o desmatamento já ultrapassou 800 mil km², ligado ao modelo agrário-exportador brasileiro.</p>
+                </div>
+                
+                <div class="desafio-card">
+                    <h4>🏭 Poluição</h4>
+                    <p>A poluição mata 7 milhões de pessoas anualmente. 8 milhões de toneladas de plástico são despejadas nos oceanos a cada ano. No Brasil, apenas 46% do esgoto é tratado.</p>
+                </div>
+                
+                <div class="desafio-card">
+                    <h4>🌡️ Emergência Climática</h4>
+                    <p>A temperatura global já aumentou 1,1°C. Eventos extremos são mais frequentes, geleiras derretem e o nível dos oceanos sobe ameaçando bilhões de pessoas.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="acoes">
+            <h2>Ações Transformadoras</h2>
+            
+            <div class="highlight-box">
+                <p><strong>⚠️ Importante:</strong> As ações individuais são fundamentais, mas a crise ambiental é estrutural. Apenas 100 empresas são responsáveis por 71% das emissões globais. A mudança individual deve vir acompanhada de pressão política por mudanças estruturais.</p>
+            </div>
+            
+            <h3>Práticas Cotidianas Sustentáveis</h3>
+            
+            <div class="acoes-grid">
+                <div class="acao-card">
+                    <h4>♻️ Reciclagem e Compostagem</h4>
+                    <p>Separe resíduos corretamente. A compostagem reduz 50% do lixo residencial. Cada tonelada de papel reciclado economiza 22 árvores e 71% de energia.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>💡 Eficiência Energética</h4>
+                    <p>Substitua lâmpadas por LED (economia de 80%). Desligue aparelhos da tomada. Considere energia solar - o Brasil tem imenso potencial solar.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>🌱 Reflorestamento</h4>
+                    <p>Participe de projetos de reflorestamento. Plante árvores nativas. Uma árvore absorve até 250 kg de CO₂ em 20 anos.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>🚫 Redução do Plástico</h4>
+                    <p>Use sacolas reutilizáveis, garrafas de inox, evite descartáveis. Um canudo plástico demora 200 anos para se decompor.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>💧 Uso Consciente da Água</h4>
+                    <p>Feche torneiras, reduza tempo de banho, conserte vazamentos. Uma torneira pingando desperdiça 46 litros/dia.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>🛒 Consumo Consciente</h4>
+                    <p>Questione antes de comprar. Prefira produtos locais, orgânicos, de comércio justo. Conserte ao invés de descartar.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>🍽️ Alimentação Sustentável</h4>
+                    <p>Reduza consumo de carne (1 kg de carne bovina gera 27 kg de CO₂). Prefira orgânicos, locais, evite desperdício.</p>
+                </div>
+                
+                <div class="acao-card">
+                    <h4>🚲 Mobilidade Sustentável</h4>
+                    <p>Priorize transporte público, bicicleta, caminhada. O transporte é responsável por 24% das emissões globais de CO₂.</p>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <h3>🌟 Junte-se ao Movimento Global</h3>
+                <p style="font-size: 1.2em; margin: 20px 0;">A transformação começa com informação e engajamento. Participe, pressione por políticas públicas, eduque-se e eduque outros.</p>
+                <a href="https://www.greenpeace.org/brasil/" target="_blank" class="btn">Greenpeace Brasil</a>
+                <a href="https://www.wwf.org.br/" target="_blank" class="btn">WWF Brasil</a>
+                <a href="https://www.sosma.org.br/" target="_blank" class="btn">SOS Mata Atlântica</a>
+            </div>
+        </section>
+        
+        <section id="reflexao">
+            <h2>Reflexão Final</h2>
+            <div class="quote-box">
+                "A Terra não é uma herança de nossos pais, mas um empréstimo de nossos filhos. Cuidemos dela com responsabilidade e amor."
+            </div>
+            
+            <div class="info-card">
+                <p>Cada ação conta. Cada escolha importa. O futuro do planeta depende das decisões que tomamos hoje. Não podemos esperar que outros ajam - a mudança começa com cada um de nós, mas se multiplica quando agimos juntos.</p>
+                
+                <p>A crise climática não é um problema distante ou abstrato. Ela afeta nossa saúde, nossa economia, nossa segurança alimentar e hídrica. Mas também temos as soluções: tecnologias limpas, práticas sustentáveis, conhecimentos ancestrais e vontade coletiva de transformação.</p>
+            </div>
+        </section>
+        
+        <section id="referencias">
+            <h2>Referências</h2>
+            <div class="referencias-section">
+                <ul>
+                    <li>GUATTARI, Félix. As Três Ecologias. Campinas: Papirus, 1989.</li>
+                    <li>IPCC - Painel Intergovernamental sobre Mudanças Climáticas. Relatórios disponíveis em: www.ipcc.ch</li>
+                    <li>INPE - Instituto Nacional de Pesquisas Espaciais. Dados sobre desmatamento: www.inpe.br</li>
+                    <li>WWF. Relatório Planeta Vivo 2022. Disponível em: www.wwf.org.br</li>
+                    <li>MapBiomas. Dados sobre uso e cobertura do solo no Brasil. www.mapbiomas.org</li>
+                    <li>ONU - Objetivos de Desenvolvimento Sustentável. www.un.org/sustainabledevelopment</li>
+                    <li>Greenpeace Brasil. Campanhas e relatórios ambientais. www.greenpeace.org/brasil</li>
+                    <li>Instituto Socioambiental (ISA). Povos indígenas e conservação. www.socioambiental.org</li>
+                </ul>
+            </div>
+        </section>
+        
+        <footer>
+            <p>©️ 2025 - Ecologia Ambiental: Nossa Responsabilidade Planetária</p>
+                     <p> Projeto de Filosofia CPMG:HCR</p>
+                     <p> Professor Alexandre Bernades</p>
+            <p>Educação ambiental para um futuro sustentável 🌱</p>
+            <div class="creators">
+                <p><strong>Criado por:</strong> Marcos Felipe Leonel</p>
+                                               <p> Daniella Domingues Texeira</p>
+                                                <p>Ana Clara Faria Prudente Costa</p>
+                                                <p>Samuel Teixeira De Sousa</p>
+                                                <p>Mariana Senhorinha Rodrigues</p>
+                                                <p>Ludmylla Silva Gaião</p>
+                                                <p>Enzo Milmes Alvez Souza</p>
+                                                <p>Pietra Tavares</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Cursor personalizado
+        const cursor = document.querySelector('.custom-cursor');
+        const follower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // Efeito hover nos links e cards
+        const interactiveElements = document.querySelectorAll('a, button, .acao-card, .info-card, .desafio-card, .stat-box');
+        interactiveElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.classList.add('cursor-hover');
+                follower.classList.add('cursor-hover');
+            });
+            element.addEventListener('mouseleave', () => {
+                cursor.classList.remove('cursor-hover');
+                follower.classList.remove('cursor-hover');
+            });
+        });
+        
+        // Efeito de clique
+        document.addEventListener('click', (e) => {
+            cursor.style.animation = 'cursorClick 0.3s ease';
+            setTimeout(() => {
+                cursor.style.animation = '';
+            }, 300);
+            
+            // Criar efeito ripple
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+        
+        // Partículas flutuantes
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.background = `rgba(40, 167, 69, ${Math.random() * 0.3})`;
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(particle);
+            }
+        }
+        
+        createParticles();
+        
+        // Scroll suave para navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
